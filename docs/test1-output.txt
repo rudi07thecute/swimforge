@@ -1,0 +1,24 @@
+┌─────────┬────┬─────────────────────────────────────────────────┬──────────┬─────────────┬────────┬────────┐
+│ (index) │ #  │ input                                           │ distance │ est         │ off    │ result │
+├─────────┼────┼─────────────────────────────────────────────────┼──────────┼─────────────┼────────┼────────┤
+│ 0       │ 1  │ '13y beginner 20min freestyle technique'        │ 425      │ '19.9 min'  │ '0.6%' │ 'PASS' │
+│ 1       │ 2  │ '14y beginner 30min backstroke endurance'       │ 800      │ '29.4 min'  │ '2.2%' │ 'PASS' │
+│ 2       │ 3  │ '15y beginner 45min breaststroke speed'         │ 850      │ '45.3 min'  │ '0.6%' │ 'PASS' │
+│ 3       │ 4  │ '16y beginner 60min butterfly technique'        │ 900      │ '58.5 min'  │ '2.5%' │ 'PASS' │
+│ 4       │ 5  │ '17y beginner 25min butterfly speed'            │ 425      │ '25.1 min'  │ '0.3%' │ 'PASS' │
+│ 5       │ 6  │ '13y intermediate 20min breaststroke endurance' │ 675      │ '20.5 min'  │ '2.5%' │ 'PASS' │
+│ 6       │ 7  │ '14y intermediate 40min freestyle speed'        │ 1425     │ '40.7 min'  │ '1.8%' │ 'PASS' │
+│ 7       │ 8  │ '15y intermediate 60min backstroke technique'   │ 1750     │ '60.3 min'  │ '0.5%' │ 'PASS' │
+│ 8       │ 9  │ '16y intermediate 90min butterfly endurance'    │ 2325     │ '88.9 min'  │ '1.2%' │ 'PASS' │
+│ 9       │ 10 │ '18y intermediate 120min freestyle endurance'   │ 5025     │ '117.1 min' │ '2.4%' │ 'PASS' │
+│ 10      │ 11 │ '17y intermediate 35min breaststroke technique' │ 950      │ '34.7 min'  │ '0.9%' │ 'PASS' │
+│ 11      │ 12 │ '13y advanced 30min butterfly speed'            │ 1100     │ '31.1 min'  │ '3.5%' │ 'PASS' │
+│ 12      │ 13 │ '14y advanced 75min breaststroke endurance'     │ 3250     │ '76.1 min'  │ '1.4%' │ 'PASS' │
+│ 13      │ 14 │ '15y advanced 120min backstroke speed'          │ 4900     │ '116.8 min' │ '2.7%' │ 'PASS' │
+│ 14      │ 15 │ '16y advanced 20min backstroke endurance'       │ 1050     │ '21.0 min'  │ '5.1%' │ 'PASS' │
+│ 15      │ 16 │ '17y advanced 90min freestyle technique'        │ 3775     │ '87.8 min'  │ '2.4%' │ 'PASS' │
+│ 16      │ 17 │ '18y advanced 120min butterfly technique'       │ 4200     │ '122.2 min' │ '1.8%' │ 'PASS' │
+│ 17      │ 18 │ '18y advanced 50min freestyle speed'            │ 2050     │ '48.6 min'  │ '2.7%' │ 'PASS' │
+│ 18      │ 19 │ '16y beginner 120min freestyle endurance'       │ 3350     │ '115.9 min' │ '3.4%' │ 'PASS' │
+│ 19      │ 20 │ '15y intermediate 105min breaststroke speed'    │ 2975     │ '105.7 min' │ '0.7%' │ 'PASS' │
+└─────────┴────┴─────────────────────────────────────────────────┴──────────┴─────────────┴────────┴────────┘

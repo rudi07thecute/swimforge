@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>(placeholder)</title>
+  <meta name="description" content="Personalised swimming workouts and progress tracking for swimmers aged 13 to 18." />
+  <meta name="theme-color" content="#f3f6f9" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="(placeholder)" />
+  <script>
+    // Apply the saved theme before first paint so there is no flash of the wrong theme.
+    try {
+      var s = JSON.parse(localStorage.getItem('swim.settings') || '{}');
+      if (s.theme === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="dist/styles.css" />
+</head>
+<body>
+  <a href="#view" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip to content</a>
+  <div class="app-frame">
+    <main id="view" tabindex="-1" class="outline-none"></main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <div class="mx-auto max-w-[480px] md:max-w-[720px] grid grid-cols-4 px-2" id="nav"></div>
+  </nav>
+
+  <div id="overlay"></div>
+  <div id="toasts" class="fixed z-[60] inset-x-0 flex flex-col items-center gap-2 px-4 pointer-events-none"
+       style="top: calc(env(safe-area-inset-top) + 0.75rem)" aria-live="polite" role="status"></div>
+
+  <noscript><p class="p-6">This app needs JavaScript turned on.</p></noscript>
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

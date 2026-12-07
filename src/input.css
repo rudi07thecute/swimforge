@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (RGB triplets so Tailwind opacity modifiers work) ---------- */
+@layer base {
+  :root {
+    --bg: 243 246 249;       /* soft blue-grey page */
+    --surface: 255 255 255;  /* cards */
+    --raised: 234 240 245;   /* inputs, chips, tracks */
+    --ink: 11 31 51;         /* dark navy text */
+    --muted: 84 101 120;
+    --line: 220 228 236;
+    --accent: 8 145 160;     /* aquatic teal-cyan, AA on white for text */
+    --accent-ink: 255 255 255;
+    --navy: 11 37 69;        /* hero panels */
+    --deep: 19 49 92;
+    --good: 21 128 61;
+    --warn: 180 83 9;
+    --bad: 190 18 60;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 6 18 33;
+    --surface: 13 30 50;
+    --raised: 21 43 68;
+    --ink: 232 240 247;
+    --muted: 148 168 188;
+    --line: 32 57 84;
+    --accent: 61 207 220;
+    --accent-ink: 4 28 40;
+    --navy: 10 44 78;
+    --deep: 16 64 104;
+    --good: 74 222 128;
+    --warn: 251 191 36;
+    --bad: 251 113 133;
+    color-scheme: dark;
+  }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 0.5rem; }
+  input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  .app-frame { @apply mx-auto min-h-[100dvh] w-full max-w-[480px] md:max-w-[720px] relative; }
+  .screen { padding: calc(env(safe-area-inset-top) + 1rem) 1.25rem calc(env(safe-area-inset-bottom) + 6.5rem); }
+
+  .card { @apply bg-surface rounded-card border border-line/70 shadow-card; }
+  .card-pad { @apply p-4; }
+  .tile { @apply card p-4 text-left transition-transform duration-150 active:scale-[0.98]; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition duration-150 select-none
+                 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none min-h-[48px] px-5; }
+  .btn-primary { @apply btn bg-accent text-accentink shadow-lift hover:brightness-105; }
+  .btn-secondary { @apply btn bg-raised text-ink hover:bg-line/70; }
+  .btn-ghost { @apply btn bg-transparent text-accent px-3; }
+  .btn-danger { @apply btn bg-bad/10 text-bad hover:bg-bad/15; }
+  .icon-btn { @apply inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-line/70 text-ink active:scale-95 transition; }
+
+  .label { @apply block text-[0.8125rem] font-semibold text-muted mb-2 uppercase tracking-[0.06em]; }
+  .field { @apply w-full rounded-2xl bg-raised border border-transparent px-4 min-h-[48px] text-base text-ink placeholder:text-muted/70
+                  focus:outline-none focus:border-accent focus:bg-surface transition; }
+  .field-error { @apply text-sm text-bad mt-2 flex items-center gap-1.5; }
+
+  /* Selectable option (radio styled as a card) */
+  .choice { @apply relative block cursor-pointer; }
+  .choice input { @apply sr-only; }
+  .choice-body { @apply card pl-4 pr-9 py-3.5 h-full border-2 border-transparent transition duration-150; }
+  .choice input:checked + .choice-body { @apply border-accent bg-accent/[0.06]; }
+  .choice input:focus-visible + .choice-body { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+  .choice-check { @apply absolute top-3 right-3 w-5 h-5 rounded-full border-2 border-line flex items-center justify-center text-transparent transition; }
+  .choice input:checked ~ .choice-check { @apply bg-accent border-accent text-accentink; }
+
+  /* Segmented control */
+  .seg { @apply grid gap-1 p-1 rounded-2xl bg-raised; }
+  .seg-item { @apply relative; }
+  .seg-item input { @apply sr-only; }
+  .seg-item span, .seg-btn { @apply flex items-center justify-center min-h-[40px] rounded-xl text-sm font-semibold text-muted transition cursor-pointer px-2 text-center; }
+  .seg-item input:checked + span, .seg-btn[aria-selected='true'], .seg-btn[aria-pressed='true'] { @apply bg-surface text-ink shadow-card; }
+  .seg-item input:focus-visible + span { outline: 2px solid rgb(var(--accent)); outline-offset: 1px; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold bg-raised text-muted; }
+  .chip-accent { @apply chip bg-accent/10 text-accent; }
+
+  .section-title { @apply text-lg font-bold; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.08em] text-muted; }
+  .stat-num { @apply font-bold tabular-nums tracking-tight; }
+
+  .bar-track { @apply h-2.5 w-full rounded-full bg-raised overflow-hidden; }
+  .bar-fill { @apply h-full rounded-full bg-accent origin-left; animation: grow 700ms cubic-bezier(.2,.8,.2,1) both; }
+
+  .row-link { @apply flex items-center gap-3 w-full px-4 py-3.5 text-left min-h-[56px] active:bg-raised/70 transition; }
+  .divider > * + * { @apply border-t border-line/70; }
+
+  .stroke-badge { @apply shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl text-[0.8125rem] font-extrabold tracking-wide; }
+
+  .hero { background:
+      radial-gradient(120% 90% at 100% 0%, rgb(var(--accent) / 0.35), transparent 55%),
+      linear-gradient(160deg, rgb(var(--deep)), rgb(var(--navy)) 70%);
+    @apply text-white rounded-[1.75rem] relative overflow-hidden; }
+
+  /* Bottom navigation */
+  .bottom-nav { @apply fixed bottom-0 inset-x-0 z-30 bg-surface/90 backdrop-blur-md border-t border-line/70;
+    padding-bottom: env(safe-area-inset-bottom); }
+  .nav-item { @apply flex flex-col items-center justify-center gap-1 min-h-[60px] text-[0.6875rem] font-semibold text-muted transition; }
+  .nav-item[aria-current='page'] { @apply text-accent; }
+  .nav-item[aria-current='page'] .nav-dot { @apply opacity-100 scale-100; }
+  .nav-dot { @apply w-1 h-1 rounded-full bg-accent opacity-0 scale-0 transition; }
+
+  /* Sheets and toasts */
+  .backdrop { @apply fixed inset-0 z-40 bg-[#020b16]/50; animation: fade 180ms ease both; }
+  .sheet { @apply fixed z-50 inset-x-0 bottom-0 mx-auto w-full max-w-[560px] bg-surface rounded-t-[1.75rem] shadow-lift overflow-y-auto;
+    max-height: 92dvh; padding-bottom: calc(env(safe-area-inset-bottom) + 1.25rem); animation: sheet-in 240ms cubic-bezier(.2,.8,.2,1) both; }
+  .toast { @apply pointer-events-auto card px-4 py-3 flex items-center gap-3 text-sm font-medium; animation: toast-in 260ms cubic-bezier(.2,.8,.2,1) both; }
+}
+
+@layer utilities {
+  .screen-enter { animation: screen-in 220ms cubic-bezier(.2,.8,.2,1) both; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw { from { stroke-dashoffset: var(--len, 1000); } to { stroke-dashoffset: 0; } }
+.chart-line { stroke-dasharray: var(--len, 1000); animation: draw 900ms ease-out both; }
+
+/* Range slider */
+input[type='range'].slider { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; }
+input[type='range'].slider::-webkit-slider-runnable-track { height: 8px; border-radius: 999px;
+  background: linear-gradient(to right, rgb(var(--accent)) var(--fill, 50%), rgb(var(--raised)) var(--fill, 50%)); }
+input[type='range'].slider::-moz-range-track { height: 8px; border-radius: 999px; background: rgb(var(--raised)); }
+input[type='range'].slider::-moz-range-progress { height: 8px; border-radius: 999px; background: rgb(var(--accent)); }
+input[type='range'].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%;
+  background: rgb(var(--surface)); border: 3px solid rgb(var(--accent)); box-shadow: 0 2px 8px rgb(11 37 69 / .25); }
+input[type='range'].slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: rgb(var(--surface)); border: 3px solid rgb(var(--accent)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
