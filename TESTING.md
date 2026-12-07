@@ -84,7 +84,7 @@ In the browser: a second set totalling 18,000 m showed 18.0 km, 10 sessions, str
 ## Final checklist
 
 - [x] All six wireframe screens implemented (plus Achievements and History)
-- [x] App name is "(placeholder)"
+- [x] App name is "SwimForge"
 - [x] Workout generator uses all five inputs; 4 strokes, 3 levels, 3 goals
 - [x] Duration within 10 % in all 20 cases (and the 2,880-case sweep)
 - [x] Warm-up, main set and cool-down in every workout

@@ -1,6 +1,6 @@
 {
-  "name": "(placeholder)",
-  "short_name": "(placeholder)",
+  "name": "SwimForge",
+  "short_name": "SwimForge",
   "description": "Personalised swimming workouts and progress tracking for swimmers aged 13 to 18.",
   "id": "./",
   "start_url": "./index.html#/home",

@@ -2,7 +2,7 @@
 import { icon, escapeHtml, formatNumber } from '../utilities.js';
 import { STROKE_LABELS } from '../exerciseLibrary.js';
 
-export const APP_NAME = '(placeholder)';
+export const APP_NAME = 'SwimForge';
 
 // Screen header. `back` shows a back button that returns to the previous screen.
 export function header({ title, eyebrow = '', back = false, action = '' }) {
