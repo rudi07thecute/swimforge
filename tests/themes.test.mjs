@@ -70,6 +70,13 @@ for (const p of PALETTES) {
 // Themes must look different from each other, not just share an accent.
 const looks = PALETTES.map((p) => rule(`[data-palette='${p.id}']`));
 eq('every theme has its own page colour', new Set(looks.map((b) => triplet(b, 'bg').join())).size, PALETTES.length);
+for (const mode of ['light', 'dark']) {
+  const blocks = PALETTES.map((p) => rule(mode === 'light' ? `[data-palette='${p.id}']` : `.dark[data-palette='${p.id}'], .dark [data-palette='${p.id}']`));
+  for (const [token, min] of [['accent', 25], ['navy', 15]]) {
+    const closest = Math.min(...blocks.flatMap((a, i) => blocks.slice(i + 1).map((b) => deltaE(triplet(a, token), triplet(b, token)))));
+    eq(`${mode}: no two themes have a similar ${token === 'navy' ? 'hero panel' : 'accent'} (distance >= ${min})`, closest >= min, true);
+  }
+}
 eq('every theme has its own accent', new Set(looks.map((b) => triplet(b, 'accent').join())).size, PALETTES.length);
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
