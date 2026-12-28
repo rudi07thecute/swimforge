@@ -14,9 +14,9 @@ import { SAFETY_NOTE } from './generator.js';
 const current = () => loadData(KEYS.current);
 
 const SECTION_STYLE = {
-  warmup: { iconName: 'sun', tone: 'text-sky-600 dark:text-sky-300 bg-sky-500/10' },
+  warmup: { iconName: 'sun', tone: 'text-s1 bg-s1/10' },
   main: { iconName: 'bolt', tone: 'text-accent bg-accent/10' },
-  cooldown: { iconName: 'moon', tone: 'text-indigo-600 dark:text-indigo-300 bg-indigo-500/10' },
+  cooldown: { iconName: 'moon', tone: 'text-s2 bg-s2/10' },
 };
 
 function setLine(item) {

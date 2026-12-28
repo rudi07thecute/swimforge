@@ -9,6 +9,7 @@ export default {
         bg: v('bg'), surface: v('surface'), raised: v('raised'), ink: v('ink'), muted: v('muted'),
         line: v('line'), accent: v('accent'), accentink: v('accent-ink'), navy: v('navy'), deep: v('deep'),
         good: v('good'), warn: v('warn'), bad: v('bad'),
+        s1: v('s1'), s2: v('s2'), s3: v('s3'), s4: v('s4'), // one colour per stroke, set by each theme
       },
       fontFamily: {
         sans: ['ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],

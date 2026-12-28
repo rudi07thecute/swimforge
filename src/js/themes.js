@@ -21,7 +21,14 @@ export const resolvePalette = (id, distance) => (isUnlocked(id, distance) ? id :
 // Palettes that are unlocked at `after` but were not at `before`.
 export const newlyUnlocked = (before, after) => PALETTES.filter((p) => after >= p.min && before < p.min);
 
+// The phone's address bar takes the page colour of the current theme and mode.
+export function syncThemeColor() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', `rgb(${bg.split(' ').join(',')})`);
+}
+
 export function applyPalette(id) {
   if (id === DEFAULT_PALETTE) document.documentElement.removeAttribute('data-palette');
   else document.documentElement.dataset.palette = id;
+  syncThemeColor();
 }

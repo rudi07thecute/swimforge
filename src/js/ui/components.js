@@ -28,13 +28,13 @@ export function emptyState({ iconName = 'wave', title, text, cta = '' }) {
 }
 
 const STROKE_TONE = {
-  freestyle: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  backstroke: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
-  breaststroke: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  butterfly: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  freestyle: 'bg-s1/10 text-s1',
+  backstroke: 'bg-s2/10 text-s2',
+  breaststroke: 'bg-s3/10 text-s3',
+  butterfly: 'bg-s4/10 text-s4',
 };
 const STROKE_ABBR = { freestyle: 'FR', backstroke: 'BK', breaststroke: 'BR', butterfly: 'FL' };
-export const STROKE_COLOR = { freestyle: '#0EA5E9', backstroke: '#6366F1', breaststroke: '#14B8A6', butterfly: '#F59E0B' };
+export const STROKE_COLOR = { freestyle: 'rgb(var(--s1))', backstroke: 'rgb(var(--s2))', breaststroke: 'rgb(var(--s3))', butterfly: 'rgb(var(--s4))' };
 
 export function strokeBadge(stroke, size = '') {
   return `<span class="stroke-badge ${STROKE_TONE[stroke]} ${size}" aria-hidden="true">${STROKE_ABBR[stroke]}</span>`;

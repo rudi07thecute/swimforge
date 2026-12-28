@@ -5,14 +5,14 @@ import { STROKES, LEVELS, LEVEL_LABELS } from './exerciseLibrary.js';
 import { KEYS, saveData, loadData, clearUserData } from './storage.js';
 import { validateProfile } from './validation.js';
 import { profile, settings, recordsChanged, refreshPalette, summary } from './state.js';
-import { PALETTES, isUnlocked, resolvePalette } from './themes.js';
+import { PALETTES, isUnlocked, resolvePalette, syncThemeColor } from './themes.js';
 import { navigate } from './navigation.js';
 import { openHelp } from './ui/guide.js';
 import { dropdown, stepper } from './ui/widgets.js';
 
 export function applyTheme(theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#061221' : '#f3f6f9');
+  syncThemeColor();
 }
 
 let installEvent = null;
@@ -96,7 +96,7 @@ export const settingsScreen = {
           ${PALETTES.map((p) => {
             const open = isUnlocked(p.id, distance);
             return `<li><button class="theme-card" data-action="palette" data-palette-id="${p.id}" ${open ? '' : 'disabled'} aria-pressed="${p.id === active}">
-              <span class="swatch" data-palette="${p.id}" aria-hidden="true"><span class="swatch-accent"></span>${open ? '' : `<span class="swatch-lock">${icon('lock', 'w-4 h-4')}</span>`}</span>
+              <span class="swatch" data-palette="${p.id}" aria-hidden="true">${open ? '' : `<span class="swatch-lock">${icon('lock', 'w-4 h-4')}</span>`}</span>
               <span class="block font-semibold mt-2.5">${p.name}</span>
               <span class="block text-xs text-muted tabular">${open ? (p.id === active ? 'In use' : 'Unlocked') : `Unlocks at ${formatKm(p.min)}`}</span>
             </button></li>`;
