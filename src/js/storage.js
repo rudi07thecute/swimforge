@@ -15,7 +15,7 @@ export const DEFAULTS = {
   [KEYS.history]: [],
   [KEYS.saved]: [],
   [KEYS.achievements]: {}, // { achievementId: 'YYYY-MM-DD' unlock date }
-  [KEYS.settings]: { theme: 'light', notifications: { reminders: false, achievements: true, weekly: false } },
+  [KEYS.settings]: { theme: 'light', palette: 'lane', notifications: { reminders: false, achievements: true, weekly: false } },
   [KEYS.draft]: null,
   [KEYS.current]: null,
 };

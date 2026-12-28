@@ -1,12 +1,14 @@
 // Screen 6: Settings. Profile, appearance, notifications, help, about, install and reset.
-import { icon, escapeHtml } from './utilities.js';
+import { icon, escapeHtml, formatKm } from './utilities.js';
 import { header, openSheet, closeSheet, sheetHeader, toast, APP_NAME, strokeName } from './ui/components.js';
 import { STROKES, LEVELS, LEVEL_LABELS } from './exerciseLibrary.js';
 import { KEYS, saveData, loadData, clearUserData } from './storage.js';
 import { validateProfile } from './validation.js';
-import { profile, settings, recordsChanged } from './state.js';
+import { profile, settings, recordsChanged, refreshPalette, summary } from './state.js';
+import { PALETTES, isUnlocked, resolvePalette } from './themes.js';
 import { navigate } from './navigation.js';
 import { openHelp } from './ui/guide.js';
+import { dropdown, stepper } from './ui/widgets.js';
 
 export function applyTheme(theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -64,6 +66,7 @@ export const settingsScreen = {
             <button class="seg-btn !min-h-[34px] text-xs" aria-pressed="${s.theme === 'dark'}" data-action="theme" data-theme="dark">${icon('moon', 'w-3.5 h-3.5 mr-1')}Dark</button>
           </div>
         </div>
+        ${row({ action: 'themes', iconName: 'trophy', title: 'Rank Themes', sub: `${PALETTES.find((p) => p.id === resolvePalette(s.palette, summary().distance)).name} theme · unlock more by ranking up` })}
         ${row({ action: 'notifications', iconName: 'bell', title: 'Notifications', sub: 'Preferences saved on this device' })}
         ${row({ action: 'help', iconName: 'help', title: 'Help & Support' })}
         ${row({ action: 'about', iconName: 'info', title: `About ${APP_NAME}` })}
@@ -84,17 +87,43 @@ export const settingsScreen = {
       applyTheme(el.dataset.theme);
       navigate('settings');
     },
+    themes() {
+      const distance = summary().distance;
+      const active = resolvePalette(settings().palette, distance);
+      openSheet(`
+        ${sheetHeader('Rank Themes', 'Each rank unlocks a colour theme for the whole app.')}
+        <ul class="grid grid-cols-2 gap-3">
+          ${PALETTES.map((p) => {
+            const open = isUnlocked(p.id, distance);
+            return `<li><button class="theme-card" data-action="palette" data-palette-id="${p.id}" ${open ? '' : 'disabled'} aria-pressed="${p.id === active}">
+              <span class="swatch" data-palette="${p.id}" aria-hidden="true"><span class="swatch-accent"></span>${open ? '' : `<span class="swatch-lock">${icon('lock', 'w-4 h-4')}</span>`}</span>
+              <span class="block font-semibold mt-2.5">${p.name}</span>
+              <span class="block text-xs text-muted tabular">${open ? (p.id === active ? 'In use' : 'Unlocked') : `Unlocks at ${formatKm(p.min)}`}</span>
+            </button></li>`;
+          }).join('')}
+        </ul>
+        <p class="text-sm text-muted mt-4">Themes follow your total distance. If you delete swims and drop a rank, a locked theme goes back to Lane.</p>`, { label: 'Rank themes' });
+    },
+    palette(el) {
+      const id = el.dataset.paletteId;
+      if (!isUnlocked(id, summary().distance)) return;
+      saveData(KEYS.settings, { ...settings(), palette: id });
+      refreshPalette();
+      closeSheet();
+      toast(`${PALETTES.find((p) => p.id === id).name} theme applied`);
+      navigate('settings');
+    },
     profile() {
       const p = profile();
       openSheet(`
         ${sheetHeader('Account Profile', 'Used to prefill the workout generator.')}
         <form data-form="profile" novalidate class="space-y-4">
           <div><label class="label" for="p-name">Display name</label><input class="field" id="p-name" name="name" maxlength="40" autocomplete="nickname" value="${escapeHtml(p.name)}" placeholder="Swimmer"/></div>
-          <div><label class="label" for="p-age">Age</label><input class="field tabular" id="p-age" name="age" type="number" inputmode="numeric" min="13" max="18" value="${p.age ?? ''}" placeholder="13 to 18"/></div>
-          <div><label class="label" for="p-level">Experience level</label>
-            <select class="field" id="p-level" name="experienceLevel"><option value="">Not set</option>${LEVELS.map((l) => `<option value="${l}" ${p.experienceLevel === l ? 'selected' : ''}>${LEVEL_LABELS[l]}</option>`).join('')}</select></div>
-          <div><label class="label" for="p-stroke">Preferred stroke</label>
-            <select class="field" id="p-stroke" name="preferredStroke"><option value="">Not set</option>${STROKES.map((s) => `<option value="${s}" ${p.preferredStroke === s ? 'selected' : ''}>${strokeName(s)}</option>`).join('')}</select></div>
+          <div><label class="label" for="p-age">Age</label>${stepper({ id: 'p-age', name: 'age', min: 13, max: 18, value: p.age ?? '', placeholder: '13 to 18' })}</div>
+          ${dropdown({ id: 'p-level', name: 'experienceLevel', label: 'Experience level', value: p.experienceLevel || '',
+            options: [{ value: '', label: 'Not set' }, ...LEVELS.map((l) => ({ value: l, label: LEVEL_LABELS[l] }))] })}
+          ${dropdown({ id: 'p-stroke', name: 'preferredStroke', label: 'Preferred stroke', value: p.preferredStroke || '',
+            options: [{ value: '', label: 'Not set' }, ...STROKES.map((s) => ({ value: s, label: strokeName(s) }))] })}
           <fieldset><legend class="label">Pool length</legend>
             <div class="seg grid-cols-2">${[25, 50].map((n) => `<label class="seg-item"><input type="radio" name="poolLength" value="${n}" ${Number(p.poolLength) === n ? 'checked' : ''}/><span>${n} metres</span></label>`).join('')}</div></fieldset>
           <p class="field-error hidden" id="p-error" role="alert"></p>

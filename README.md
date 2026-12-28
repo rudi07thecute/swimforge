@@ -137,6 +137,7 @@ npm start
 
 ```bash
 node tests/e2e.mjs
+node tests/widgets.mjs
 ```
 
 ## 10. Known limitations

@@ -7,6 +7,8 @@ Automated results below were produced by the scripts in `tests/`. Tests that nee
 | `node tests/generator.test.mjs` | Test 1: 20 input combinations + 2,880-case sweep | 20/20, 2,880/2,880 pass, worst time error 4.6 % |
 | `node tests/stats.test.mjs` | Tests 3 and 4: totals, streaks, ranks, badges, capsule vs hand calculations | 55/55 pass |
 | `node tests/e2e.mjs` (server running) | Tests 2, 3, 6 in real Chromium: full user flow, widths, themes, offline, persistence | 47/47 pass, no console errors |
+| `node tests/widgets.mjs` (server running) | Custom dropdown, stepper, time slider and rank theme picker, by mouse and keyboard | 23/23 pass, no console errors |
+| `node tests/themes.test.mjs` | Rank theme unlocking, fallback to Lane, and text contrast of every theme in light and dark | 62/62 pass |
 
 ## Test 1: Personalised workout generation
 

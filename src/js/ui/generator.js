@@ -8,6 +8,7 @@ import { KEYS, loadData, saveData } from '../storage.js';
 import { getSaved, removeSaved } from '../workoutHistory.js';
 import { profile } from '../state.js';
 import { navigate } from '../navigation.js';
+import { stepper } from './widgets.js';
 
 export const LEVEL_TEXT = {
   beginner: 'Still developing confidence, technique and basic endurance.',
@@ -33,6 +34,13 @@ function draft() {
 let errors = {};
 
 const fill = (m) => `${((m - LIMITS.minutesMin) / (LIMITS.minutesMax - LIMITS.minutesMin)) * 100}%`;
+// Tick marks under the time slider: one per 5 minutes, a taller one and a label every 20.
+function timeScale() {
+  const { minutesMin: lo, minutesMax: hi } = LIMITS;
+  const ticks = [];
+  for (let m = lo; m <= hi; m += 5) ticks.push(m);
+  return `<div class="time-scale" aria-hidden="true">${ticks.map((m) => `<span class="tick ${(m - lo) % 20 === 0 ? 'tick-major' : ''}" style="left:${((m - lo) / (hi - lo)) * 100}%">${(m - lo) % 20 === 0 ? `<i>${m}</i>` : ''}</span>`).join('')}</div>`;
+}
 const err = (key) => `<p class="field-error ${errors[key] ? '' : 'hidden'}" id="err-${key}" role="alert">${icon('info', 'w-4 h-4')}<span>${escapeHtml(errors[key] || '')}</span></p>`;
 
 function savedPlans() {
@@ -66,12 +74,7 @@ export const generator = {
       <form id="gen-form" data-form="generate" novalidate class="space-y-7">
         <div>
           <label for="age" class="label">Age</label>
-          <div class="flex items-center gap-2">
-            <button type="button" class="icon-btn shrink-0" data-action="age-step" data-step="-1" aria-label="Decrease age">−</button>
-            <input id="age" name="age" type="number" inputmode="numeric" min="${LIMITS.ageMin}" max="${LIMITS.ageMax}" placeholder="13 to 18"
-              value="${escapeHtml(d.age)}" class="field text-center text-lg font-semibold tabular" aria-describedby="err-age" />
-            <button type="button" class="icon-btn shrink-0" data-action="age-step" data-step="1" aria-label="Increase age">+</button>
-          </div>
+          ${stepper({ id: 'age', name: 'age', min: LIMITS.ageMin, max: LIMITS.ageMax, value: d.age, placeholder: '13 to 18', describedBy: 'err-age' })}
           ${err('age')}
         </div>
 
@@ -104,7 +107,7 @@ export const generator = {
           </div>
           <input id="minutes" name="minutes" type="range" class="slider" min="${LIMITS.minutesMin}" max="${LIMITS.minutesMax}" step="5"
             value="${d.minutes}" style="--fill:${fill(d.minutes)}" aria-describedby="err-minutes" />
-          <div class="flex justify-between text-xs text-muted -mt-1 tabular"><span>20 min</span><span>120 min</span></div>
+          ${timeScale()}
           ${err('minutes')}
         </div>
 
@@ -182,12 +185,6 @@ export const generator = {
   },
 
   actions: {
-    'age-step'(el) {
-      const input = document.getElementById('age');
-      const now = Number(input.value) || 15;
-      input.value = Math.min(LIMITS.ageMax, Math.max(LIMITS.ageMin, now + Number(el.dataset.step)));
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    },
     'open-saved'(el) {
       const w = getSaved().find((x) => x.id === el.dataset.id);
       if (!w) return;

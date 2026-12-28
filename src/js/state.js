@@ -6,6 +6,7 @@ import { getHistory } from './workoutHistory.js';
 import { totals, streaks } from './progress.js';
 import { rankFor } from './rankings.js';
 import { evaluateAchievements } from './achievements.js';
+import { applyPalette, resolvePalette } from './themes.js';
 
 let cache = null;
 
@@ -29,8 +30,14 @@ export function recordsChanged() {
   cache = null;
   const result = achievements();
   saveData(KEYS.achievements, result.unlocks); // also drops badges no longer earned after a delete
+  refreshPalette(); // a lost rank locks its theme again
   return result.newly;
 }
 
 export const settings = () => loadData(KEYS.settings);
+
+// Show the chosen colour theme, or Lane if that theme is not unlocked.
+export function refreshPalette() {
+  if (typeof document !== 'undefined') applyPalette(resolvePalette(settings().palette, summary().distance));
+}
 export const profile = () => loadData(KEYS.profile);

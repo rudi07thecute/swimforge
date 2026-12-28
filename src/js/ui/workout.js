@@ -6,7 +6,8 @@ import { generateWorkout } from '../workoutGenerator.js';
 import { KEYS, loadData, saveData } from '../storage.js';
 import { saveWorkout, isSaved, isCompleted, completeWorkout } from '../workoutHistory.js';
 import { validateRecordEdit } from '../validation.js';
-import { recordsChanged, settings } from '../state.js';
+import { recordsChanged, settings, summary } from '../state.js';
+import { newlyUnlocked } from '../themes.js';
 import { navigate } from '../navigation.js';
 import { SAFETY_NOTE } from './generator.js';
 
@@ -147,6 +148,7 @@ export const workoutScreen = {
         box.classList.remove('hidden');
         return;
       }
+      const distanceBefore = summary().distance;
       const res = completeWorkout(current(), data);
       if (!res.ok) {
         box.textContent = res.reason === 'duplicate' ? 'This workout is already completed.' : 'Could not save. Your device storage may be full.';
@@ -159,6 +161,7 @@ export const workoutScreen = {
       if (settings().notifications.achievements) {
         newly.forEach((a, i) => setTimeout(() => toast(`Badge unlocked: <b>${escapeHtml(a.name)}</b>`, { iconName: 'trophy', timeout: 4200 }), 500 + i * 700));
       }
+      newlyUnlocked(distanceBefore, summary().distance).forEach((t, i) => setTimeout(() => toast(`Theme unlocked: <b>${t.name}</b>. Choose it in Settings`, { iconName: 'palette', timeout: 4200 }), 1200 + i * 700));
       navigate('workout');
     },
   },
