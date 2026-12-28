@@ -1,8 +1,8 @@
 // Caches the app shell so the app opens offline after the first visit.
 // Bump VERSION whenever app files change so phones download the new version.
-const VERSION = 'swim-v4';
+const VERSION = 'swim-v5';
 const SHELL = [
-  './', './index.html', './manifest.webmanifest', './dist/styles.css',
+  './', './index.html', './manifest.webmanifest', './dist/styles.css', './assets/fonts/geist-latin-wght-normal.woff2', './assets/fonts/geist-latin-ext-wght-normal.woff2',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/maskable-512.png', './assets/icons/apple-touch-icon.png',
   './src/js/app.js', './src/js/navigation.js', './src/js/storage.js', './src/js/state.js', './src/js/utilities.js',
   './src/js/validation.js', './src/js/exerciseLibrary.js', './src/js/workoutGenerator.js', './src/js/workoutHistory.js',

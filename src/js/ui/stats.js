@@ -1,6 +1,6 @@
 // Screen 5: Progress and Rankings, shown as two tabs of the Stats section.
 import { icon, formatKm, formatMetres, formatNumber } from '../utilities.js';
-import { header, emptyState, lineChart, rankEmblem } from './components.js';
+import { header, emptyState, distanceChart, rankEmblem, laneRope } from './components.js';
 import { records, summary } from '../state.js';
 import { distanceSeries, RANGES } from '../progress.js';
 import { RANKS } from '../rankings.js';
@@ -22,42 +22,40 @@ function progressView() {
   const list = records();
   const series = distanceSeries(list, range);
   const hasData = series.some((p) => p.value > 0);
-  const stat = (label, value, unit, iconName) => `
+  const stat = (label, value, unit) => `
     <div class="card p-4">
-      <p class="flex items-center gap-1.5 text-xs font-semibold text-muted uppercase tracking-wide">${icon(iconName, 'w-3.5 h-3.5')} ${label}</p>
-      <p class="stat-num text-[1.75rem] leading-none mt-2.5">${value}</p>
-      <p class="text-xs text-muted mt-1">${unit}</p>
+      <p class="text-sm text-muted">${label}</p>
+      <p class="stat-num text-[1.75rem] leading-none mt-3">${value}</p>
+      <p class="text-xs text-muted mt-2">${unit}</p>
     </div>`;
   return `
-    <section aria-label="Main statistics" class="grid grid-cols-3 gap-2.5 mb-6">
-      ${stat('Distance', s.distance >= 10000 ? (s.distance / 1000).toFixed(1) : formatNumber(s.distance), s.distance >= 10000 ? 'kilometres' : 'metres', 'wave')}
-      ${stat('Sessions', s.sessions, 'completed', 'check')}
-      ${stat('Streak', s.streak.current, s.streak.current === 1 ? 'day' : 'days', 'flame')}
+    <section aria-label="Main statistics" class="grid grid-cols-3 gap-2 mb-4">
+      ${stat('Distance', s.distance >= 10000 ? (s.distance / 1000).toFixed(1) : formatNumber(s.distance), s.distance >= 10000 ? 'kilometres' : 'metres')}
+      ${stat('Sessions', s.sessions, 'completed')}
+      ${stat('Streak', s.streak.current, s.streak.current === 1 ? 'day' : 'days')}
     </section>
 
     <section class="card p-4 mb-6" aria-labelledby="chart-h">
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="chart-h" class="font-bold">Distance over time</h2>
-        <span class="text-sm text-muted tabular">${formatMetres(series.reduce((a, p) => a + p.value, 0))}</span>
+      <h2 id="chart-h" class="text-sm text-muted">Distance, ${RANGES[range].toLowerCase()}</h2>
+      <p class="stat-num text-[1.75rem] leading-none mt-2 mb-4">${formatMetres(series.reduce((a, p) => a + p.value, 0))}</p>
+      <div class="grid grid-cols-4 gap-1 mb-4 -mx-2" role="group" aria-label="Time range">
+        ${Object.entries(RANGES).map(([k, label]) => `<button class="filter" aria-pressed="${k === range}" data-action="range" data-range="${k}">${label.replace('Last ', '')}</button>`).join('')}
       </div>
-      <div class="flex gap-1.5 mb-4 overflow-x-auto -mx-1 px-1" role="group" aria-label="Time range">
-        ${Object.entries(RANGES).map(([k, label]) => `<button class="chip min-h-[32px] px-3 shrink-0 ${k === range ? 'bg-accent text-accentink' : ''}" aria-pressed="${k === range}" data-action="range" data-range="${k}">${label}</button>`).join('')}
-      </div>
-      ${hasData ? lineChart(series) : `<div class="py-6 text-center text-sm text-muted">No completed swims in this period yet.</div>`}
+      ${hasData ? distanceChart(series) : `<div class="py-6 text-center text-sm text-muted">No completed swims in this period</div>`}
     </section>
 
-    <button class="card w-full flex items-center gap-4 p-4 mb-6 text-left active:scale-[0.99] transition overflow-hidden relative" data-action="go" data-route="capsule">
-      <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-accent to-navy text-white flex items-center justify-center shrink-0">${icon('capsule')}</span>
-      <span class="flex-1"><span class="block font-semibold">Swim Capsule</span><span class="block text-sm text-muted">Last month at a glance</span></span>
+    <button class="card w-full flex items-center gap-3 p-4 mb-8 text-left transition-colors hover:bg-raised/60 active:bg-raised overflow-hidden relative" data-action="go" data-route="capsule">
+      <span class="row-icon">${icon('capsule')}</span>
+      <span class="flex-1"><span class="block font-medium">Swim Capsule</span><span class="block text-sm text-muted">Last month at a glance</span></span>
       <span class="text-muted">${icon('right', 'w-4 h-4')}</span>
     </button>
 
     <section aria-labelledby="recent-h">
       <div class="flex items-end justify-between mb-3">
         <h2 id="recent-h" class="section-title">Recent sessions</h2>
-        <button class="btn-ghost min-h-[36px] text-sm" data-action="go" data-route="history">${icon('history', 'w-4 h-4')} Workout history</button>
+        <button class="btn-ghost min-h-[36px] text-sm -mr-3 -mb-1" data-action="go" data-route="history">Workout history</button>
       </div>
-      ${list.length ? recentList(list.slice(0, 4)) : `<div class="card">${emptyState({ iconName: 'trend', title: 'No sessions yet', text: 'Completed workouts will appear here with your totals and streak.',
+      ${list.length ? recentList(list.slice(0, 4)) : `<div class="card">${emptyState({ iconName: 'trend', title: 'No sessions yet', text: 'Mark a workout as completed and it is listed here.',
         cta: '<button class="btn-primary" data-action="go" data-route="explore">Generate a workout</button>' })}</div>`}
     </section>`;
 }
@@ -66,30 +64,28 @@ function rankingsView() {
   const s = summary();
   const { current, next, remaining, percent, index } = s.rank;
   return `
-    <section class="hero p-6 text-center mb-6" aria-labelledby="rank-h">
-      <div class="flex justify-center">${rankEmblem(current, 'w-24 h-24 drop-shadow-xl')}</div>
-      <p class="text-white/70 text-sm mt-3">Current rank</p>
-      <h2 id="rank-h" class="text-3xl font-bold">${current.name}</h2>
-      <p class="text-white/75 text-sm mt-1">${current.note}</p>
-      <p class="mt-4 text-white/90 tabular"><span class="text-2xl font-bold">${formatKm(s.distance)}</span> total distance</p>
+    <section class="hero on-water p-6 pt-8 text-center mb-8" aria-labelledby="rank-h">
+      <div class="flex justify-center">${rankEmblem(current, 'w-36 h-36')}</div>
+      <p class="text-white/80 text-sm mt-4">Current rank</p>
+      <h2 id="rank-h" class="text-[1.75rem] leading-9 font-medium">${current.name}</h2>
+      <p class="text-white/80 text-sm mt-1">${current.note}</p>
+      <p class="mt-4 text-sm text-white/80 tabular">${formatKm(s.distance)} swum in total</p>
       ${next ? `
-        <div class="mt-5 text-left">
-          <div class="flex justify-between text-sm mb-2"><span class="text-white/80">Next: <b class="text-white">${next.name}</b></span><span class="tabular font-semibold">${percent}%</span></div>
-          <div class="h-3 rounded-full bg-white/15 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}" aria-label="Progress to ${next.name}">
-            <div class="bar-fill bg-white" style="width:${percent}%"></div>
-          </div>
+        <div class="mt-6 text-left">
+          <div class="flex justify-between text-sm mb-2"><span class="text-white/80">Next: <b class="text-white">${next.name}</b></span><span class="tabular font-medium">${percent}%</span></div>
+          ${laneRope(percent, `Progress to ${next.name}`)}
           <p class="text-sm text-white/80 mt-2 tabular">${formatMetres(remaining)} to go · ${next.name} at ${formatKm(next.min)}</p>
-        </div>` : '<p class="mt-4 font-semibold">You have reached the highest rank.</p>'}
+        </div>` : '<p class="mt-4 font-medium">This is the highest rank</p>'}
     </section>
 
     <h2 class="section-title mb-1">Rank ladder</h2>
-    <p class="text-sm text-muted mb-3">Ranks are based on the total distance of your completed workouts.</p>
+    <p class="text-sm text-muted mb-3">Based on the total distance of your completed workouts</p>
     <ol class="card divider overflow-hidden">
       ${RANKS.map((r, i) => `
         <li class="flex items-center gap-3 px-4 py-3 ${i === index ? 'bg-accent/[0.07]' : ''}" ${i === index ? 'aria-current="step"' : ''}>
-          <span class="${i > index ? 'opacity-35 grayscale' : ''}">${rankEmblem(r, 'w-9 h-9')}</span>
-          <span class="flex-1"><span class="block font-semibold">${r.name}</span><span class="block text-sm text-muted tabular">${r.min ? `From ${formatKm(r.min)}` : 'Starting rank'}</span></span>
-          ${i < index ? `<span class="text-good" aria-label="Reached">${icon('check')}</span>` : i === index ? '<span class="chip-accent">You</span>' : `<span class="text-muted" aria-label="Locked">${icon('lock', 'w-4 h-4')}</span>`}
+          <span class="${i > index ? 'opacity-40 grayscale' : ''}">${rankEmblem(r, 'w-10 h-10')}</span>
+          <span class="flex-1"><span class="block font-medium">${r.name}</span><span class="block text-sm text-muted tabular">${r.min ? `From ${formatKm(r.min)}` : 'Starting rank'}</span></span>
+          ${i < index ? `<span class="text-muted" aria-label="Reached">${icon('check')}</span>` : i === index ? '<span class="text-sm font-medium text-accent">You are here</span>' : `<span class="text-muted" aria-label="Locked">${icon('lock', 'w-4 h-4')}</span>`}
         </li>`).join('')}
     </ol>
     <p class="text-xs text-muted mt-4">Ranks show your own improvement. There is no leaderboard and no comparing with other swimmers.</p>`;
@@ -98,7 +94,7 @@ function rankingsView() {
 const make = (tab) => ({
   render: () => `
     <div class="screen">
-      ${header({ title: 'Progress & Rankings', eyebrow: 'Stats', action: `<button class="icon-btn" data-action="go" data-route="achievements" aria-label="Achievements">${icon('trophy')}</button>` })}
+      ${header({ title: tab === 'progress' ? 'Progress' : 'Rankings', eyebrow: 'Stats', action: `<button class="icon-btn" data-action="go" data-route="achievements" aria-label="Achievements">${icon('trophy')}</button>` })}
       ${tabs(tab)}
       ${tab === 'progress' ? progressView() : rankingsView()}
     </div>`,

@@ -11,16 +11,15 @@ import { navigate } from '../navigation.js';
 import { stepper } from './widgets.js';
 
 export const LEVEL_TEXT = {
-  beginner: 'Still developing confidence, technique and basic endurance.',
-  intermediate: 'Established swimming ability and can complete varied sessions.',
-  advanced: 'Experienced club-level swimmer ready for structured, challenging sessions.',
+  beginner: 'Still developing confidence, technique and basic endurance',
+  intermediate: 'Established swimming ability and can complete varied sessions',
+  advanced: 'Experienced club-level swimmer ready for structured, challenging sessions',
 };
 export const GOAL_TEXT = {
   endurance: 'Longer sets, steady pacing',
   speed: 'Short fast repeats, full recovery',
   technique: 'Drills and controlled swimming',
 };
-const GOAL_ICON = { endurance: 'wave', speed: 'bolt', technique: 'target' };
 
 export const SAFETY_NOTE = 'The app only provides general swimming training suggestions. It is not a substitute for advice from a qualified swimming coach or health professional.';
 
@@ -49,15 +48,15 @@ function savedPlans() {
   return `
     <section class="mt-10" aria-labelledby="saved-h">
       <h2 id="saved-h" class="section-title mb-1">Saved workouts</h2>
-      <p class="text-sm text-muted mb-3">Plans you saved for later. They count once you mark them as completed.</p>
+      <p class="text-sm text-muted mb-3">They count once you mark them as completed</p>
       <ul class="card divider overflow-hidden">${list.map((w) => `
         <li class="flex items-center gap-3 pl-4 pr-2 py-2.5">
           ${strokeBadge(w.input.stroke)}
           <button class="flex-1 min-w-0 text-left py-1" data-action="open-saved" data-id="${w.id}">
-            <span class="block font-semibold truncate">${escapeHtml(w.title)}</span>
+            <span class="block font-medium truncate">${escapeHtml(w.title)}</span>
             <span class="block text-sm text-muted">${formatMetres(w.totalDistance)} · ${w.estimatedMinutes} min · saved ${formatDate(dayKey(new Date(w.savedAt || w.createdAt)))}</span>
           </button>
-          <button class="icon-btn w-10 h-10 border-0 bg-transparent text-muted" data-action="remove-saved" data-id="${w.id}" aria-label="Remove saved workout ${escapeHtml(w.title)}">${icon('trash', 'w-4 h-4')}</button>
+          <button class="icon-btn border-0 bg-transparent text-muted" data-action="remove-saved" data-id="${w.id}" aria-label="Remove saved workout ${escapeHtml(w.title)}">${icon('trash', 'w-4 h-4')}</button>
         </li>`).join('')}</ul>
     </section>`;
 }
@@ -68,10 +67,10 @@ export const generator = {
     const d = draft();
     return `
     <div class="screen">
-      ${header({ title: 'Workout Generator', eyebrow: 'Explore' })}
-      <p class="text-muted -mt-3 mb-6">Tell us about your swim and we will build a session that fits your time.</p>
+      ${header({ title: 'Workout generator', eyebrow: 'Explore' })}
+      <p class="text-muted -mt-2 mb-8">Warm-up, main set and cool-down, timed to the minutes you have</p>
 
-      <form id="gen-form" data-form="generate" novalidate class="space-y-7">
+      <form id="gen-form" data-form="generate" novalidate class="space-y-8">
         <div>
           <label for="age" class="label">Age</label>
           ${stepper({ id: 'age', name: 'age', min: LIMITS.ageMin, max: LIMITS.ageMax, value: d.age, placeholder: '13 to 18', describedBy: 'err-age' })}
@@ -80,12 +79,12 @@ export const generator = {
 
         <fieldset aria-describedby="err-stroke">
           <legend class="label">Main stroke</legend>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-2">
             ${STROKES.map((s) => `
               <label class="choice">
                 <input type="radio" name="stroke" value="${s}" ${d.stroke === s ? 'checked' : ''} />
-                <span class="choice-body flex flex-col items-start gap-2.5">${strokeBadge(s)}<span class="font-semibold">${strokeName(s)}</span></span>
-                <span class="choice-check">${icon('check', 'w-3 h-3')}</span>
+                <span class="choice-body flex flex-col items-start gap-3">${strokeBadge(s)}<span class="font-medium">${strokeName(s)}</span></span>
+                <span class="choice-check !top-4 !mt-0">${icon('check', 'w-3 h-3')}</span>
               </label>`).join('')}
           </div>
           ${err('stroke')}
@@ -96,14 +95,14 @@ export const generator = {
           <div class="seg grid-cols-3">
             ${LEVELS.map((l) => `<label class="seg-item"><input type="radio" name="level" value="${l}" ${d.level === l ? 'checked' : ''}/><span>${LEVEL_LABELS[l]}</span></label>`).join('')}
           </div>
-          <p id="level-text" class="text-sm text-muted mt-2.5 min-h-[2.5rem]">${d.level ? LEVEL_TEXT[d.level] : 'Choose the level that matches how you swim today.'}</p>
+          <p id="level-text" class="text-sm text-muted mt-2 min-h-[2.5rem]">${d.level ? LEVEL_TEXT[d.level] : 'Choose the level that matches how you swim today'}</p>
           ${err('level')}
         </fieldset>
 
         <div>
           <div class="flex items-end justify-between">
             <label for="minutes" class="label mb-0">Available time</label>
-            <p class="tabular"><output id="minutes-out" for="minutes" class="text-3xl font-bold">${d.minutes}</output> <span class="text-muted font-medium">min</span></p>
+            <p class="tabular"><output id="minutes-out" for="minutes" class="text-[1.75rem] leading-none font-medium">${d.minutes}</output> <span class="text-muted">min</span></p>
           </div>
           <input id="minutes" name="minutes" type="range" class="slider" min="${LIMITS.minutesMin}" max="${LIMITS.minutesMax}" step="5"
             value="${d.minutes}" style="--fill:${fill(d.minutes)}" aria-describedby="err-minutes" />
@@ -113,33 +112,33 @@ export const generator = {
 
         <fieldset aria-describedby="err-goal">
           <legend class="label">Training goal</legend>
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid gap-2">
             ${GOALS.map((g) => `
               <label class="choice">
                 <input type="radio" name="goal" value="${g}" ${d.goal === g ? 'checked' : ''} />
-                <span class="choice-body flex flex-col items-start gap-2 !px-3">
-                  <span class="text-accent">${icon(GOAL_ICON[g])}</span>
-                  <span class="font-semibold text-[0.9375rem]">${GOAL_LABELS[g]}</span>
-                  <span class="text-xs text-muted leading-snug">${GOAL_TEXT[g]}</span>
+                <span class="choice-body block !pr-12">
+                  <span class="block font-medium">${GOAL_LABELS[g]}</span>
+                  <span class="block text-sm text-muted">${GOAL_TEXT[g]}</span>
                 </span>
+                <span class="choice-check">${icon('check', 'w-3 h-3')}</span>
               </label>`).join('')}
           </div>
           ${err('goal')}
         </fieldset>
 
         <fieldset>
-          <legend class="label">Pool length <span class="normal-case tracking-normal font-normal">(optional)</span></legend>
+          <legend class="label">Pool length <span class="font-normal text-muted">(optional)</span></legend>
           <div class="seg grid-cols-2">
             ${[25, 50].map((p) => `<label class="seg-item"><input type="radio" name="poolLength" value="${p}" ${Number(d.poolLength) === p ? 'checked' : ''}/><span>${p} metres</span></label>`).join('')}
           </div>
         </fieldset>
 
-        <div class="flex gap-3 rounded-2xl bg-warn/10 text-ink p-4 text-sm leading-relaxed" role="note">
-          <span class="text-warn shrink-0 mt-0.5">${icon('shield', 'w-5 h-5')}</span>
+        <div class="flex gap-3 text-muted text-sm leading-relaxed" role="note">
+          <span class="text-warn shrink-0 mt-0.5">${icon('info')}</span>
           <p>${SAFETY_NOTE}</p>
         </div>
 
-        <button type="submit" class="btn-primary w-full min-h-[56px] text-base">${icon('refresh', 'w-5 h-5')} Generate My Workout</button>
+        <button type="submit" class="btn-primary w-full min-h-[52px]">Generate workout</button>
       </form>
 
       ${savedPlans()}

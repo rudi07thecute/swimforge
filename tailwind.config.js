@@ -11,12 +11,13 @@ export default {
         good: v('good'), warn: v('warn'), bad: v('bad'),
       },
       fontFamily: {
-        sans: ['ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
       },
-      borderRadius: { card: '1.25rem' },
+      borderRadius: { card: '1rem' },
+      transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       boxShadow: {
-        card: '0 1px 2px rgb(11 37 69 / 0.04), 0 4px 16px rgb(11 37 69 / 0.06)',
-        lift: '0 10px 30px -10px rgb(11 37 69 / 0.35)',
+        card: '0 1px 2px rgb(0 0 0 / 0.05)',
+        lift: '0 8px 24px rgb(0 0 0 / 0.08)',
       },
     },
   },

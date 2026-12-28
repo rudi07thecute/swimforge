@@ -31,7 +31,7 @@ const TABS = [
 function drawNav() {
   document.getElementById('nav').innerHTML = TABS.map((t) => `
     <a href="#/${t.id}" class="nav-item" data-tab="${t.id}" data-action="tab">
-      ${icon(t.iconName, 'w-6 h-6')}<span>${t.label}</span><span class="nav-dot"></span>
+      ${icon(t.iconName, 'w-[1.375rem] h-[1.375rem]')}<span>${t.label}</span><span class="nav-dot"></span>
     </a>`).join('');
 }
 

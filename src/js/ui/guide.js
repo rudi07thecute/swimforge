@@ -32,8 +32,8 @@ const SECTIONS = {
     <p>Your <b>goal</b> decides what the main set is made of. Your <b>age</b> keeps the volume sensible for younger swimmers.</p>
     <p>The app works out the time of every repeat, rest and changeover, then adjusts the set until the estimate is within a few minutes of your time.</p>`],
   complete: ['Saving and completing', `
-    <p><b>Save Workout</b> keeps a plan to swim later. Saved plans do not count as training.</p>
-    <p><b>Mark as Completed</b> records the session. You can change the distance and time if you swam more or less than planned.</p>
+    <p><b>Save workout</b> keeps a plan to swim later. Saved plans do not count as training.</p>
+    <p><b>Mark as completed</b> records the session. You can change the distance and time if you swam more or less than planned.</p>
     <p>Each plan can only be completed once. You can edit or delete records in your workout history.</p>`],
   progress: ['How progress is calculated', `
     <p><b>Total distance</b> and <b>sessions</b> add up your completed workouts only.</p>
@@ -49,9 +49,9 @@ const SECTIONS = {
 function accordion(keys) {
   return `<div class="card divider overflow-hidden">${keys.map((k, i) => `
     <details class="group" ${i === 0 ? 'open' : ''}>
-      <summary class="row-link cursor-pointer list-none font-semibold [&::-webkit-details-marker]:hidden">
+      <summary class="row-link cursor-pointer list-none font-medium [&::-webkit-details-marker]:hidden">
         <span class="flex-1">${SECTIONS[k][0]}</span>
-        <span class="text-muted transition group-open:rotate-90">${icon('right', 'w-4 h-4')}</span>
+        <span class="text-muted transition-transform group-open:rotate-90">${icon('right', 'w-4 h-4')}</span>
       </summary>
       <div class="px-4 pb-4 -mt-1 text-[0.9375rem] leading-relaxed text-muted space-y-2.5 [&_b]:text-ink">${SECTIONS[k][1]}</div>
     </details>`).join('')}</div>`;
@@ -59,14 +59,14 @@ function accordion(keys) {
 
 export function openGuide() {
   openSheet(`
-    ${sheetHeader('Swim Guide', 'Built-in help about the app and swimming. Works offline.')}
+    ${sheetHeader('Swim Guide', 'Strokes, terms and how the app works. Available offline')}
     ${accordion(['features', 'terms', 'strokes', 'goals', 'progress', 'safety'])}
     <p class="text-xs text-muted mt-4 mb-2">This guide is written help, not an AI chatbot. A live assistant would need an online service, which this app deliberately does not use.</p>`, { label: 'Swim Guide' });
 }
 
 export function openHelp() {
   openSheet(`
-    ${sheetHeader('Help & Support')}
+    ${sheetHeader('Help and support')}
     ${accordion(['features', 'personal', 'complete', 'progress', 'terms', 'safety'])}
     <div class="h-2"></div>`, { label: 'Help and support' });
 }
