@@ -46,9 +46,15 @@ function progressView() {
       ${hasData ? lineChart(series) : `<div class="py-6 text-center text-sm text-muted">No completed swims in this period yet.</div>`}
     </section>
 
-    <button class="card w-full flex items-center gap-4 p-4 mb-6 text-left active:scale-[0.99] transition overflow-hidden relative" data-action="go" data-route="capsule">
+    <button class="card w-full flex items-center gap-4 p-4 mb-3 text-left active:scale-[0.99] transition overflow-hidden relative" data-action="go" data-route="capsule">
       <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-accent to-navy text-white flex items-center justify-center shrink-0">${icon('capsule')}</span>
       <span class="flex-1"><span class="block font-semibold">Swim Capsule</span><span class="block text-sm text-muted">Last month at a glance</span></span>
+      <span class="text-muted">${icon('right', 'w-4 h-4')}</span>
+    </button>
+
+    <button class="card w-full flex items-center gap-4 p-4 mb-6 text-left active:scale-[0.99] transition" data-action="go" data-route="calendar">
+      <span class="w-11 h-11 rounded-2xl bg-accent/10 text-accent flex items-center justify-center shrink-0">${icon('calendar')}</span>
+      <span class="flex-1"><span class="block font-semibold">Workout calendar</span><span class="block text-sm text-muted">Days you swam this month</span></span>
       <span class="text-muted">${icon('right', 'w-4 h-4')}</span>
     </button>
 

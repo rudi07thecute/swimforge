@@ -106,6 +106,13 @@
   .chip-accent { @apply chip bg-accent/10 text-accent; }
 
   .section-title { @apply text-lg font-bold; }
+  /* Workout calendar: a day with a swim is a filled circle in the theme accent, sized by distance. */
+  .cal-day { @apply relative flex aspect-square items-center justify-center text-sm font-medium tabular text-ink; }
+  .cal-dot { @apply absolute inset-0 m-auto rounded-full; width: calc(var(--k, 0.8) * 100%); height: calc(var(--k, 0.8) * 100%); }
+  .cal-day[data-swum='true'] { @apply font-semibold text-accentink; }
+  .cal-day[data-swum='true'] .cal-dot { @apply bg-accent; }
+  .cal-day[aria-pressed='true'] .cal-dot { @apply ring-2 ring-ink ring-offset-2 ring-offset-surface; }
+  .cal-count { @apply absolute right-0.5 top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-ink px-1 text-[0.625rem] font-semibold leading-none text-surface; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.08em] text-muted; }
   .stat-num { @apply font-bold tabular-nums tracking-tight; }
 
