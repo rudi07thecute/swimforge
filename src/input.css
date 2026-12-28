@@ -11,7 +11,7 @@
 @tailwind utilities;
 
 /* ---------- Design tokens (RGB triplets so Tailwind opacity modifiers work) ----------
-   Surfaces are neutral grey. Colour lives in the accent, the water panels and the charts. */
+   Lane's surfaces are neutral grey; the other rank themes tint them. Colour lives in the accent, the water panels and the charts. */
 @layer base {
   :root {
     --bg: 247 247 247;       /* page */
@@ -21,6 +21,7 @@
     --muted: 92 92 96;
     --line: 226 226 228;
     --accent: 6 116 132;     /* pool teal, 4.5:1 on every light surface */
+    --s1: 3 101 155; --s2: 67 56 202; --s3: 13 104 97; --s4: 153 70 8;   /* stroke colours: freestyle, backstroke, breaststroke, butterfly */
     --accent-ink: 255 255 255;
     --navy: 11 37 69;        /* water panels */
     --deep: 19 49 92;
@@ -38,6 +39,7 @@
     --muted: 163 163 168;
     --line: 52 52 56;
     --accent: 61 207 220;
+    --s1: 125 211 252; --s2: 165 180 252; --s3: 94 234 212; --s4: 252 211 77;
     --accent-ink: 4 28 40;
     --navy: 10 44 78;
     --deep: 16 64 104;
@@ -46,23 +48,24 @@
     --bad: 244 120 134;
     color-scheme: dark;
   }
-  /* Rank themes. Each one swaps the accent and the hero colours, in light and dark. Lane is the default. */
-  [data-palette='lane'] { --accent: 6 116 132; --accent-ink: 255 255 255; --navy: 11 37 69; --deep: 19 49 92; }
-  .dark[data-palette='lane'], .dark [data-palette='lane'] { --accent: 61 207 220; --accent-ink: 4 28 40; --navy: 10 44 78; --deep: 16 64 104; }
-  [data-palette='shallow'] { --accent: 3 105 161; --accent-ink: 255 255 255; --navy: 8 51 82; --deep: 12 74 110; }
-  .dark[data-palette='shallow'], .dark [data-palette='shallow'] { --accent: 56 189 248; --accent-ink: 4 28 40; --navy: 10 52 86; --deep: 14 74 116; }
-  [data-palette='copper'] { --accent: 154 78 28; --accent-ink: 255 255 255; --navy: 62 32 18; --deep: 92 48 24; }
-  .dark[data-palette='copper'], .dark [data-palette='copper'] { --accent: 238 153 102; --accent-ink: 40 18 6; --navy: 58 30 16; --deep: 86 46 24; }
-  [data-palette='steel'] { --accent: 71 85 105; --accent-ink: 255 255 255; --navy: 30 41 59; --deep: 51 65 85; }
-  .dark[data-palette='steel'], .dark [data-palette='steel'] { --accent: 148 163 184; --accent-ink: 15 23 42; --navy: 30 41 59; --deep: 51 65 85; }
-  [data-palette='gold'] { --accent: 146 84 6; --accent-ink: 255 255 255; --navy: 66 44 8; --deep: 96 64 10; }
-  .dark[data-palette='gold'], .dark [data-palette='gold'] { --accent: 251 191 36; --accent-ink: 38 24 2; --navy: 62 42 8; --deep: 92 62 10; }
-  [data-palette='ice'] { --accent: 44 110 150; --accent-ink: 255 255 255; --navy: 24 52 74; --deep: 36 74 102; }
-  .dark[data-palette='ice'], .dark [data-palette='ice'] { --accent: 165 215 240; --accent-ink: 10 30 46; --navy: 28 60 84; --deep: 40 84 114; }
-  [data-palette='deep'] { --accent: 29 78 216; --accent-ink: 255 255 255; --navy: 18 32 86; --deep: 28 52 140; }
-  .dark[data-palette='deep'], .dark [data-palette='deep'] { --accent: 110 165 252; --accent-ink: 8 20 60; --navy: 20 36 96; --deep: 30 56 150; }
-  [data-palette='abyss'] { --accent: 21 115 54; --accent-ink: 255 255 255; --navy: 7 14 12; --deep: 14 30 22; }
-  .dark[data-palette='abyss'], .dark [data-palette='abyss'] { --accent: 74 222 128; --accent-ink: 4 24 12; --navy: 6 12 10; --deep: 12 28 20; }
+  /* Rank themes. Each one is a full palette (page, card, text, accent, hero) in light and dark. Lane is the default:
+     it shows the :root and .dark colours above, so keep its two rules equal to them. */
+  [data-palette='lane'] { --bg: 247 247 247; --surface: 255 255 255; --raised: 240 240 241; --ink: 23 23 23; --muted: 92 92 96; --line: 226 226 228; --accent: 6 116 132; --accent-ink: 255 255 255; --navy: 11 37 69; --deep: 19 49 92; --s1: 3 101 155; --s2: 67 56 202; --s3: 13 104 97; --s4: 153 70 8; }
+  .dark[data-palette='lane'], .dark [data-palette='lane'] { --bg: 20 20 21; --surface: 27 27 29; --raised: 38 38 41; --ink: 237 237 237; --muted: 163 163 168; --line: 52 52 56; --accent: 61 207 220; --accent-ink: 4 28 40; --navy: 10 44 78; --deep: 16 64 104; --s1: 125 211 252; --s2: 165 180 252; --s3: 94 234 212; --s4: 252 211 77; }
+  [data-palette='shallow'] { --bg: 253 243 240; --surface: 255 252 250; --raised: 250 230 224; --ink: 58 22 28; --muted: 122 70 78; --line: 240 212 206; --accent: 190 36 60; --accent-ink: 255 255 255; --navy: 88 24 40; --deep: 128 36 58; --s1: 175 17 55; --s2: 91 33 182; --s3: 13 104 97; --s4: 146 64 14; }
+  .dark[data-palette='shallow'], .dark [data-palette='shallow'] { --bg: 26 12 14; --surface: 38 19 22; --raised: 54 28 32; --ink: 252 236 236; --muted: 206 160 164; --line: 74 42 48; --accent: 255 140 150; --accent-ink: 60 10 14; --navy: 84 22 38; --deep: 122 34 56; --s1: 253 164 175; --s2: 196 181 253; --s3: 94 234 212; --s4: 252 211 77; }
+  [data-palette='copper'] { --bg: 249 243 236; --surface: 255 251 246; --raised: 241 230 218; --ink: 46 27 18; --muted: 112 82 64; --line: 228 212 196; --accent: 156 72 22; --accent-ink: 255 255 255; --navy: 62 32 18; --deep: 92 48 24; --s1: 154 52 18; --s2: 63 101 12; --s3: 134 25 143; --s4: 131 80 6; }
+  .dark[data-palette='copper'], .dark [data-palette='copper'] { --bg: 24 15 10; --surface: 35 23 16; --raised: 49 33 24; --ink: 246 234 224; --muted: 192 160 138; --line: 68 48 36; --accent: 240 152 98; --accent-ink: 40 18 6; --navy: 58 30 16; --deep: 86 46 24; --s1: 253 186 116; --s2: 190 242 100; --s3: 240 171 252; --s4: 253 224 71; }
+  [data-palette='steel'] { --bg: 238 241 244; --surface: 255 255 255; --raised: 226 231 236; --ink: 22 28 36; --muted: 80 92 108; --line: 210 217 225; --accent: 55 70 94; --accent-ink: 255 255 255; --navy: 34 36 42; --deep: 60 62 70; --s1: 51 65 85; --s2: 30 64 175; --s3: 17 104 50; --s4: 154 52 18; }
+  .dark[data-palette='steel'], .dark [data-palette='steel'] { --bg: 13 16 21; --surface: 21 26 33; --raised: 31 37 46; --ink: 232 236 241; --muted: 150 160 174; --line: 44 52 64; --accent: 160 174 194; --accent-ink: 14 20 30; --navy: 42 45 52; --deep: 66 70 80; --s1: 203 213 225; --s2: 147 197 253; --s3: 103 232 249; --s4: 253 186 116; }
+  [data-palette='gold'] { --bg: 250 247 230; --surface: 255 253 244; --raised: 243 237 205; --ink: 46 36 4; --muted: 106 88 30; --line: 230 222 180; --accent: 122 94 0; --accent-ink: 255 255 255; --navy: 66 54 4; --deep: 98 80 6; --s1: 153 70 8; --s2: 178 27 27; --s3: 18 109 52; --s4: 29 78 216; }
+  .dark[data-palette='gold'], .dark [data-palette='gold'] { --bg: 20 17 4; --surface: 31 27 8; --raised: 44 38 14; --ink: 250 244 214; --muted: 200 186 128; --line: 66 58 24; --accent: 250 204 21; --accent-ink: 38 28 2; --navy: 62 52 6; --deep: 94 78 8; --s1: 252 211 77; --s2: 252 165 165; --s3: 134 239 172; --s4: 147 197 253; }
+  [data-palette='ice'] { --bg: 246 241 252; --surface: 255 254 255; --raised: 236 226 248; --ink: 36 18 62; --muted: 104 80 140; --line: 224 212 242; --accent: 126 34 206; --accent-ink: 255 255 255; --navy: 58 22 98; --deep: 88 36 140; --s1: 126 34 206; --s2: 175 17 55; --s3: 28 75 207; --s4: 13 100 93; }
+  .dark[data-palette='ice'], .dark [data-palette='ice'] { --bg: 16 10 28; --surface: 26 17 44; --raised: 38 26 64; --ink: 244 236 254; --muted: 186 166 222; --line: 58 42 96; --accent: 206 170 255; --accent-ink: 40 12 80; --navy: 56 22 98; --deep: 86 36 140; --s1: 206 170 255; --s2: 253 164 175; --s3: 147 197 253; --s4: 94 234 212; }
+  [data-palette='deep'] { --bg: 237 241 252; --surface: 255 255 255; --raised: 222 230 249; --ink: 14 24 64; --muted: 72 88 128; --line: 203 213 240; --accent: 29 78 216; --accent-ink: 255 255 255; --navy: 18 32 86; --deep: 28 52 140; --s1: 28 75 207; --s2: 12 99 122; --s3: 109 40 217; --s4: 175 17 55; }
+  .dark[data-palette='deep'], .dark [data-palette='deep'] { --bg: 6 10 30; --surface: 11 17 46; --raised: 18 27 70; --ink: 230 236 252; --muted: 150 164 206; --line: 32 44 98; --accent: 110 165 252; --accent-ink: 8 20 60; --navy: 20 36 96; --deep: 30 56 150; --s1: 147 197 253; --s2: 103 232 249; --s3: 196 181 253; --s4: 253 164 175; }
+  [data-palette='abyss'] { --bg: 237 246 240; --surface: 250 254 251; --raised: 219 237 227; --ink: 10 36 22; --muted: 58 96 74; --line: 198 223 208; --accent: 21 101 52; --accent-ink: 255 255 255; --navy: 7 30 18; --deep: 14 52 32; --s1: 3 102 74; --s2: 12 99 122; --s3: 63 98 18; --s4: 147 68 7; }
+  .dark[data-palette='abyss'], .dark [data-palette='abyss'] { --bg: 4 10 8; --surface: 9 18 14; --raised: 15 30 23; --ink: 226 244 234; --muted: 138 170 150; --line: 26 52 40; --accent: 74 222 128; --accent-ink: 4 24 12; --navy: 6 28 17; --deep: 12 48 30; --s1: 110 231 183; --s2: 103 232 249; --s3: 190 242 100; --s4: 252 211 77; }
 
   /* Float colour on the dark water panels: the theme accent, lifted in light mode so it stays visible. */
   :root, [data-palette] { --rope: color-mix(in srgb, rgb(var(--accent)) 50%, white); }
@@ -123,6 +126,13 @@
   .section-title { @apply text-lg font-medium; }
   .eyebrow { @apply text-sm text-muted; }
   .stat-num { @apply font-medium tabular-nums; }
+  /* Workout calendar: a day with a swim is a filled circle in the theme accent, sized by distance. */
+  .cal-day { @apply relative flex aspect-square items-center justify-center text-sm font-medium tabular text-ink; }
+  .cal-dot { @apply absolute inset-0 m-auto rounded-full; width: calc(var(--k, 0.8) * 100%); height: calc(var(--k, 0.8) * 100%); }
+  .cal-day[data-swum='true'] { @apply font-medium text-accentink; }
+  .cal-day[data-swum='true'] .cal-dot { @apply bg-accent; }
+  .cal-day[aria-pressed='true'] .cal-dot { @apply ring-2 ring-ink ring-offset-2 ring-offset-surface; }
+  .cal-count { @apply absolute right-0.5 top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-ink px-1 text-[0.625rem] font-medium leading-none text-surface; }
 
   /* Signature: progress drawn as a lane rope. Floats are threaded on a cord; swum floats take the colour.
      The mask is the rope's shape (cord + repeating float), so any fill inside it becomes rope. */

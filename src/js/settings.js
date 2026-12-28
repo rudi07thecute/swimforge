@@ -5,14 +5,14 @@ import { STROKES, LEVELS, LEVEL_LABELS } from './exerciseLibrary.js';
 import { KEYS, saveData, loadData, clearUserData } from './storage.js';
 import { validateProfile } from './validation.js';
 import { profile, settings, recordsChanged, refreshPalette, summary } from './state.js';
-import { PALETTES, isUnlocked, resolvePalette } from './themes.js';
+import { PALETTES, isUnlocked, resolvePalette, syncThemeColor } from './themes.js';
 import { navigate } from './navigation.js';
 import { openHelp } from './ui/guide.js';
 import { dropdown, stepper } from './ui/widgets.js';
 
 export function applyTheme(theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141415' : '#f7f7f7');
+  syncThemeColor();
 }
 
 let installEvent = null;

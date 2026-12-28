@@ -12,11 +12,12 @@ import { statsScreen, rankingsScreen } from './ui/stats.js';
 import { historyScreen } from './ui/history.js';
 import { achievementsScreen } from './ui/achievementsScreen.js';
 import { capsuleScreen } from './ui/capsule.js';
+import { calendarScreen } from './ui/calendar.js';
 import { settingsScreen, applyTheme, captureInstallPrompt } from './settings.js';
 
 const SCREENS = {
   home, explore: generator, workout: workoutScreen, stats: statsScreen, rankings: rankingsScreen,
-  history: historyScreen, achievements: achievementsScreen, capsule: capsuleScreen, settings: settingsScreen,
+  history: historyScreen, achievements: achievementsScreen, capsule: capsuleScreen, calendar: calendarScreen, settings: settingsScreen,
 };
 Object.entries(SCREENS).forEach(([name, screen]) => registerRoute(name, screen));
 const screen = () => SCREENS[currentRoute()];

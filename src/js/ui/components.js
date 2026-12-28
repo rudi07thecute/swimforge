@@ -29,8 +29,8 @@ export function emptyState({ iconName = 'wave', title, text, cta = '' }) {
 }
 
 const STROKE_ABBR = { freestyle: 'FR', backstroke: 'BK', breaststroke: 'BR', butterfly: 'FL' };
-// Lane rope colours: blue, red, green, yellow. Used only where a colour stands for a stroke.
-export const STROKE_COLOR = { freestyle: '#2F7FB5', backstroke: '#D05A4E', breaststroke: '#3A9474', butterfly: '#B8841A' };
+// Each theme sets its own four stroke colours. Used only where a colour stands for a stroke.
+export const STROKE_COLOR = { freestyle: 'rgb(var(--s1))', backstroke: 'rgb(var(--s2))', breaststroke: 'rgb(var(--s3))', butterfly: 'rgb(var(--s4))' };
 
 export function strokeBadge(stroke, size = '') {
   return `<span class="stroke-badge ${size}" aria-hidden="true">${STROKE_ABBR[stroke]}</span>`;

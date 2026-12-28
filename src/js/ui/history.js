@@ -20,16 +20,22 @@ function groups(list) {
   return [...map.entries()];
 }
 
-function detail(r) {
+// The figures and exercise list of one session, shared with the workout calendar.
+export function sessionBody(r) {
   return `
-    ${sheetHeader(`${strokeName(r.stroke)} · ${GOAL_LABELS[r.goal]}`, formatDate(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}
     <dl class="grid grid-cols-2 gap-2 mb-4">
       ${[['Swum', formatMetres(r.distance)], ['Planned', formatMetres(r.plannedDistance || r.distance)], ['Time', `${r.minutes} min`], ['Level', LEVEL_LABELS[r.level] || '-']]
         .map(([k, v]) => `<div class="rounded-lg bg-raised p-3"><dt class="text-xs text-muted">${k}</dt><dd class="font-medium tabular mt-0.5">${v}</dd></div>`).join('')}
     </dl>
     ${(r.exercises || []).map((s) => `
       <p class="eyebrow mt-4 mb-1">${escapeHtml(s.title)}</p>
-      <ul class="text-sm space-y-1">${s.items.map((i) => `<li class="flex gap-2"><span class="font-medium tabular w-24 shrink-0">${i.reps > 1 ? `${i.reps} × ${i.distance} m` : `${i.distance} m`}</span><span class="text-muted">${escapeHtml(i.name)}</span></li>`).join('')}</ul>`).join('')}
+      <ul class="text-sm space-y-1">${s.items.map((i) => `<li class="flex gap-2"><span class="font-medium tabular w-24 shrink-0">${i.reps > 1 ? `${i.reps} × ${i.distance} m` : `${i.distance} m`}</span><span class="text-muted">${escapeHtml(i.name)}</span></li>`).join('')}</ul>`).join('')}`;
+}
+
+function detail(r) {
+  return `
+    ${sheetHeader(`${strokeName(r.stroke)} · ${GOAL_LABELS[r.goal]}`, formatDate(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}
+    ${sessionBody(r)}
     <div class="grid grid-cols-2 gap-3 mt-6">
       <button class="btn-secondary" data-action="edit" data-id="${r.id}">${icon('edit', 'w-4 h-4')} Edit</button>
       <button class="btn-danger" data-action="ask-delete" data-id="${r.id}">${icon('trash', 'w-4 h-4')} Delete</button>

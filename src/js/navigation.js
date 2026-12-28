@@ -8,10 +8,10 @@ const depth = () => history.state?.d || 0;
 export const TAB_OF = {
   home: 'home', achievements: 'home',
   explore: 'explore', workout: 'explore',
-  stats: 'stats', rankings: 'stats', history: 'stats', capsule: 'stats',
+  stats: 'stats', rankings: 'stats', history: 'stats', capsule: 'stats', calendar: 'stats',
   settings: 'settings',
 };
-export const PARENT = { workout: 'explore', rankings: 'stats', history: 'stats', capsule: 'stats', achievements: 'home' };
+export const PARENT = { workout: 'explore', rankings: 'stats', history: 'stats', capsule: 'stats', calendar: 'stats', achievements: 'home' };
 
 export function registerRoute(name, screen) {
   routes.set(name, screen);
